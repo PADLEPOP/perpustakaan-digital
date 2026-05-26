@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ mode }} Buku - Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="admin-dashboard-wrapper">
+        <!-- =============== ADMIN SIDEBAR =============== -->
+        <div class="admin-sidebar">
+            <div class="sidebar-header">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="sidebar-logo">
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="{{ url_for('dashboard') }}"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <!-- Menandai halaman ini sebagai bagian dari "Kelola Buku" -->
+                <li class="active"><a href="{{ url_for('list_buku') }}"><i class="fas fa-book-medical"></i> Kelola Buku</a></li>
+                <li><a href="{{ url_for('riwayat_admin') }}"><i class="fas fa-clipboard-list"></i> Riwayat Peminjaman</a></li>
+                <li><a href="{{ url_for('logout') }}" onclick="return confirm('Yakin ingin logout?')"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- =============== ADMIN KONTEN UTAMA =============== -->
+        <div class="admin-main-content">
+            <header>
+                <h2>{{ mode }} Buku</h2>
+                <p>Isi detail buku pada form di bawah ini.</p>
+            </header>
+            
+            <div class="admin-form-container">
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="judul">Judul Buku</label>
+                        <input type="text" id="judul" name="judul" value="{{ buku.judul if buku }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="penulis">Penulis</label>
+                        <input type="text" id="penulis" name="penulis" value="{{ buku.penulis if buku }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="kategori">Kategori</label>
+                        <input type="text" id="kategori" name="kategori" value="{{ buku.kategori if buku }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stok">Stok</label>
+                        <input type="number" id="stok" name="stok" value="{{ buku.stok if buku }}" required min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gambar">Thumbnail (Gambar Cover)</label>
+                        <input type="file" id="gambar" name="gambar" class="input-file">
+                        {% if buku and buku.gambar %}
+                            <div class="image-preview">
+                                <p>Gambar saat ini:</p>
+                                <img src="{{ url_for('static', filename='uploads/' ~ buku.gambar) }}" width="100">
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-actions">
+                        <a href="{{ url_for('list_buku') }}" class="btn-cancel">Batal</a>
+                        <button type="submit" class="btn-submit"><i class="fas fa-save"></i> Simpan {{ mode }}</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

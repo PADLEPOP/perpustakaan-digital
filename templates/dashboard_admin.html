@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - Perpustakaan Digital</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="admin-dashboard-wrapper">
+        <!-- =============== ADMIN SIDEBAR =============== -->
+        <div class="admin-sidebar">
+            <div class="sidebar-header">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="sidebar-logo">
+            </div>
+            <ul class="sidebar-menu">
+                <li class="active"><a href="{{ url_for('dashboard') }}"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="{{ url_for('list_buku') }}"><i class="fas fa-book-medical"></i> Kelola Buku</a></li>
+                <li><a href="{{ url_for('riwayat_admin') }}"><i class="fas fa-clipboard-list"></i> Riwayat Peminjaman</a></li>
+                <li><a href="{{ url_for('logout') }}" onclick="return confirm('Yakin ingin logout?')"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- =============== ADMIN KONTEN UTAMA =============== -->
+        <div class="admin-main-content">
+            <header>
+                <h2>Admin Panel</h2>
+                <p>Selamat datang kembali, {{ user.nama_lengkap }}.</p>
+            </header>
+            
+            <div class="admin-content-cards">
+                <div class="admin-card">
+                    <div class="admin-card-icon" style="background-color: #eaf5ff;">
+                        <i class="fas fa-book" style="color: #3498db;"></i>
+                    </div>
+                    <div class="admin-card-info">
+                        <h4>Total Judul Buku</h4>
+                        <p>{{ total_buku }}</p>
+                    </div>
+                </div>
+
+                <div class="admin-card">
+                    <div class="admin-card-icon" style="background-color: #e8f7f0;">
+                        <i class="fas fa-users" style="color: #2ecc71;"></i>
+                    </div>
+                    <div class="admin-card-info">
+                        <h4>Jumlah Pengguna</h4>
+                        <p>{{ total_user }}</p>
+                    </div>
+                </div>
+
+                <div class="admin-card">
+                    <div class="admin-card-icon" style="background-color: #fef5e7;">
+                        <i class="fas fa-hand-holding" style="color: #f39c12;"></i>
+                    </div>
+                    <div class="admin-card-info">
+                        <h4>Buku Sedang Dipinjam</h4>
+                        <p>{{ peminjaman_aktif }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

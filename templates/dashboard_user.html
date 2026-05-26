@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard User - Perpustakaan Digital</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Menambahkan link untuk ikon dari Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <!-- =============== SIDEBAR =============== -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <!-- Logo sekarang akan berada di tengah atas -->
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="sidebar-logo">
+                <!-- Teks H3 telah dihapus -->
+            </div>
+            <ul class="sidebar-menu">
+                <li class="active"><a href="{{ url_for('dashboard') }}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="{{ url_for('list_buku_user') }}"><i class="fas fa-book"></i> Daftar Buku</a></li>
+                <li><a href="{{ url_for('riwayat_user') }}"><i class="fas fa-history"></i> Riwayat Peminjaman</a></li>
+                <li><a href="{{ url_for('logout') }}" onclick="return confirm('Yakin ingin logout?')"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- =============== KONTEN UTAMA =============== -->
+        <div class="main-content">
+            <header>
+                <h2>Selamat Datang, {{ user.nama_lengkap }}!</h2>
+            </header>
+            
+            <div class="content-cards">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="card-info">
+                        <h4>Total Buku Tersedia</h4>
+                        <p>{{ jumlah_buku }}</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div class="card-info">
+                        <h4>Buku yang Sedang Dipinjam</h4>
+                        <p>{{ jumlah_pinjaman }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

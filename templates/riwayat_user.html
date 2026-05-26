@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Riwayat Peminjaman - Perpustakaan Digital</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Menambahkan link untuk ikon dari Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <!-- =============== SIDEBAR =============== -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="sidebar-logo">
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="{{ url_for('dashboard') }}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="{{ url_for('list_buku_user') }}"><i class="fas fa-book"></i> Daftar Buku</a></li>
+                <!-- Menandai halaman ini sebagai halaman aktif -->
+                <li class="active"><a href="{{ url_for('riwayat_user') }}"><i class="fas fa-history"></i> Riwayat Peminjaman</a></li>
+                <li><a href="{{ url_for('logout') }}" onclick="return confirm('Yakin ingin logout?')"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- =============== KONTEN UTAMA =============== -->
+        <div class="main-content">
+            <header>
+                <h2>Riwayat Peminjaman Anda</h2>
+            </header>
+            
+            <div class="content-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Judul Buku</th>
+                            <th>Tanggal Pinjam</th>
+                            <th>Tanggal Kembali</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for r in riwayat %}
+                        <tr>
+                            <td>{{ r.judul_buku }}</td>
+                            <td>{{ r.tanggal_pinjam }}</td>
+                            <td>{{ r.tanggal_kembali if r.tanggal_kembali else '-' }}</td>
+                            <td>
+                                {% if r.status == 'Dikembalikan' %}
+                                    <span class="status status-dikembalikan">{{ r.status }}</span>
+                                {% else %}
+                                    <span class="status status-dipinjam">{{ r.status }}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" style="text-align: center; padding: 20px;">Anda belum pernah meminjam buku.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

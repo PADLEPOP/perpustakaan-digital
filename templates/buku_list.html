@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kelola Buku - Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="admin-dashboard-wrapper">
+        <!-- =============== ADMIN SIDEBAR =============== -->
+        <div class="admin-sidebar">
+            <div class="sidebar-header">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="sidebar-logo">
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="{{ url_for('dashboard') }}"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li class="active"><a href="{{ url_for('list_buku') }}"><i class="fas fa-book-medical"></i> Kelola Buku</a></li>
+                <li><a href="{{ url_for('riwayat_admin') }}"><i class="fas fa-clipboard-list"></i> Riwayat Peminjaman</a></li>
+                <li><a href="{{ url_for('logout') }}" onclick="return confirm('Yakin ingin logout?')"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- =============== ADMIN KONTEN UTAMA =============== -->
+        <div class="admin-main-content">
+            <header class="content-header-with-action">
+                <div>
+                    <h2>Manajemen Buku</h2>
+                    <p>Tambah, edit, atau hapus buku dari koleksi perpustakaan.</p>
+                </div>
+                <a href="{{ url_for('tambah_buku') }}" class="btn-add-new"><i class="fas fa-plus"></i> Tambah Buku Baru</a>
+            </header>
+            
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Thumbnail</th>
+                            <th>Judul</th>
+                            <th>Penulis</th>
+                            <th>Kategori</th>
+                            <th>Stok</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for buku in books %}
+                        <tr>
+                            <td>
+                                {% if buku.gambar %}
+                                    <img src="{{ url_for('static', filename='uploads/' ~ buku.gambar) }}" class="table-thumbnail">
+                                {% else %}
+                                    <div class="table-thumbnail-placeholder">
+                                        <i class="fas fa-book-open"></i>
+                                    </div>
+                                {% endif %}
+                            </td>
+                            <td data-label="Judul">{{ buku.judul }}</td>
+                            <td data-label="Penulis">{{ buku.penulis }}</td>
+                            <td data-label="Kategori">{{ buku.kategori }}</td>
+                            <td data-label="Stok">{{ buku.stok }}</td>
+                            <td data-label="Aksi">
+                                <div class="action-buttons">
+                                    <a href="{{ url_for('edit_buku', id=buku._id) }}" class="btn-action btn-edit" title="Edit"><i class="fas fa-pencil-alt"></i></a>
+                                    <a href="{{ url_for('hapus_buku', id=buku._id) }}" class="btn-action btn-delete" title="Hapus" onclick="return confirm('Yakin ingin menghapus buku \'{{ buku.judul|escape }}\'?')"><i class="fas fa-trash"></i></a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="no-data">Belum ada buku di dalam database.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Riwayat Peminjaman - Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="admin-dashboard-wrapper">
+        <!-- =============== ADMIN SIDEBAR =============== -->
+        <div class="admin-sidebar">
+            <div class="sidebar-header">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="sidebar-logo">
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="{{ url_for('dashboard') }}"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="{{ url_for('list_buku') }}"><i class="fas fa-book-medical"></i> Kelola Buku</a></li>
+                <li class="active"><a href="{{ url_for('riwayat_admin') }}"><i class="fas fa-clipboard-list"></i> Riwayat Peminjaman</a></li>
+                <li><a href="{{ url_for('logout') }}" onclick="return confirm('Yakin ingin logout?')"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- =============== ADMIN KONTEN UTAMA =============== -->
+        <div class="admin-main-content">
+            <header>
+                <h2>Riwayat Peminjaman Pengguna</h2>
+                <p>Monitor semua aktivitas peminjaman dan pengembalian buku.</p>
+            </header>
+            
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Peminjam</th>
+                            <th>Judul Buku</th>
+                            <th>Tgl. Pinjam</th>
+                            <th>Tgl. Kembali</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for r in riwayat %}
+                        <tr>
+                            <td data-label="Peminjam">{{ r.username }}</td>
+                            <td data-label="Judul Buku">{{ r.judul_buku }}</td>
+                            <td data-label="Tgl. Pinjam">{{ r.tanggal_pinjam }}</td>
+                            <td data-label="Tgl. Kembali">{{ r.tanggal_kembali if r.tanggal_kembali else '-' }}</td>
+                            <td data-label="Status">
+                                {% if r.status == 'Dikembalikan' %}
+                                    <span class="status status-dikembalikan">{{ r.status }}</span>
+                                {% else %}
+                                    <span class="status status-dipinjam">{{ r.status }}</span>
+                                {% endif %}
+                            </td>
+                            <td data-label="Aksi">
+                                {% if r.status == 'Dipinjam' %}
+                                    <a href="{{ url_for('konfirmasi_pengembalian', peminjaman_id=r._id) }}" class="btn-action btn-confirm" title="Konfirmasi Pengembalian" onclick="return confirm('Konfirmasi buku \'{{ r.judul_buku|escape }}\' sudah dikembalikan?')"><i class="fas fa-check"></i></a>
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="no-data">Belum ada riwayat peminjaman dari pengguna.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

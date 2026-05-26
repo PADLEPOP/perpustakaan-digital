@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registrasi - Perpustakaan Digital</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+       <!-- Logo Perpustakaan -->
+        <div class="logo-container">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo Perpustakaan" class="logo-img">
+        </div>
+        <h2>Registrasi</h2>
+       <form method="POST">
+    <label>Nama Lengkap:</label>
+    <input type="text" name="nama_lengkap" required><br>
+
+    <label>Username:</label>
+    <input type="text" name="username" required><br>
+
+    <label>Password:</label>
+    <input type="password" name="password" required><br>
+
+    <label>Gmail:</label>
+    <input type="email" name="gmail" required><br>
+
+    <label>Tanggal Lahir:</label>
+    <input type="date" name="tanggal_lahir" required><br>
+
+    <button type="submit">Daftar</button>
+</form>
+
+</form>
+
+        <p>Sudah punya akun? <a href="{{ url_for('login') }}">Login</a></p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% for category, msg in messages %}
+            <div class="flash {{ category }}">{{ msg }}</div>
+          {% endfor %}
+        {% endwith %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Buku - Perpustakaan Digital</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <!-- =============== SIDEBAR =============== -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="sidebar-logo">
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="{{ url_for('dashboard') }}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li class="active"><a href="{{ url_for('list_buku_user') }}"><i class="fas fa-book"></i> Daftar Buku</a></li>
+                <li><a href="{{ url_for('riwayat_user') }}"><i class="fas fa-history"></i> Riwayat Peminjaman</a></li>
+                <li><a href="{{ url_for('logout') }}" onclick="return confirm('Yakin ingin logout?')"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- =============== KONTEN UTAMA =============== -->
+        <div class="main-content">
+            <button class="menu-toggle" id="menu-toggle"><i class="fas fa-bars"></i></button>
+            <header>
+                <h2>Temukan Buku Favoritmu</h2>
+            </header>
+
+            <!-- Form Pencarian Tunggal -->
+            <form method="POST" action="{{ url_for('list_buku_user') }}" class="search-container">
+                <input type="text" name="search_query" placeholder="Cari berdasarkan judul, penulis, atau kategori..." value="{{ search_term or '' }}">
+                <button type="submit"><i class="fas fa-search"></i> Cari</button>
+            </form>
+
+            <!-- Grid untuk Daftar Buku -->
+            <div class="book-grid">
+                {% for buku in books %}
+                <div class="book-card">
+                    <div class="book-card-img-container">
+                        {% if buku.gambar %}
+                            <img src="{{ url_for('static', filename='uploads/' ~ buku.gambar) }}" alt="Cover {{ buku.judul }}">
+                        {% else %}
+                            <img src="https://placehold.co/400x600/1A252F/FFFFFF?text={{ buku.judul|urlencode }}" alt="Cover {{ buku.judul }}">
+                        {% endif %}
+                    </div>
+                    <div class="book-card-info">
+                        <span class="book-card-category">{{ buku.kategori }}</span>
+                        <h4 class="book-card-title">{{ buku.judul }}</h4>
+                        <p class="book-card-author">oleh {{ buku.penulis }}</p>
+                        <div class="book-card-footer">
+                            <span class="book-card-stock">Stok: {{ buku.stok }}</span>
+                            {% if buku.stok > 0 %}
+                                <a href="{{ url_for('pinjam_buku', id=buku._id) }}" class="btn-pinjam" onclick="return confirm('Pinjam buku \'{{ buku.judul|escape }}\'?')">Pinjam</a>
+                            {% else %}
+                                <span class="btn-disabled">Kosong</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <p class="no-books-found">Tidak ada buku yang cocok dengan pencarian Anda.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        menuToggle.addEventListener('click', () => {
+            document.body.classList.toggle('sidebar-open');
+        });
+    </script>
+
+</body>
+</html>
